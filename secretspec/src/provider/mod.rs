@@ -18,6 +18,7 @@
 //! - [`KeyringProvider`]: System keyring integration (default)
 //! - [`DotEnvProvider`]: `.env` file support
 //! - [`EnvProvider`]: Environment variables (read-only)
+//! - [`DopplerProvider`]: Doppler secrets manager
 //! - [`OnePasswordProvider`]: OnePassword integration
 //! - [`LastPassProvider`]: LastPass integration
 //!
@@ -28,6 +29,7 @@
 //! ```text
 //! keyring://
 //! dotenv://.env.production
+//! doppler://project/config
 //! onepassword://vault/items
 //! lastpass://folder
 //! ```
@@ -56,6 +58,7 @@ use std::collections::HashMap;
 use std::convert::TryFrom;
 use url::Url;
 
+pub mod doppler;
 pub mod dotenv;
 pub mod env;
 #[cfg(feature = "gcsm")]

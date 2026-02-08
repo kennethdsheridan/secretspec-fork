@@ -29,7 +29,7 @@ API_KEY = { description = "External API key" }
 
 ## Providers
 
-Secrets can be stored in: keyring (default), dotenv files, environment variables, 1Password, LastPass, Pass, or Google Cloud Secret Manager.`,
+Secrets can be stored in: keyring (default), dotenv files, environment variables, Doppler, 1Password, LastPass, Pass, or Google Cloud Secret Manager.`,
         }),
       ],
       title: "SecretSpec",
@@ -73,6 +73,7 @@ Secrets can be stored in: keyring (default), dotenv files, environment variables
             { label: "Keyring", slug: "providers/keyring" },
             { label: "Dotenv", slug: "providers/dotenv" },
             { label: "Environment Variables", slug: "providers/env" },
+            { label: "Doppler", slug: "providers/doppler" },
             { label: "Pass", slug: "providers/pass" },
             { label: "LastPass", slug: "providers/lastpass" },
             { label: "1Password", slug: "providers/onepassword" },

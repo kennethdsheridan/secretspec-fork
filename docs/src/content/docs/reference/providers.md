@@ -66,6 +66,20 @@ onepassword+token://user:op_token@SecureVault   # Service account
 **Prerequisites**: `op` CLI, authenticated with `op signin`
 **Storage**: Item name `{project}/{key}`, tags `automated`, `{project}`
 
+## Doppler Provider
+
+**URI**: `doppler://project/config` - Stores secrets in Doppler
+
+```bash
+doppler://my-app/dev          # Development config
+doppler://my-app/stg          # Staging config
+doppler://my-app/prd          # Production config
+```
+
+**Features**: Read/write, cloud sync, team access controls, audit logs
+**Prerequisites**: `doppler` CLI, authenticated with `doppler login`
+**Storage**: Direct key name in Doppler project/config namespace
+
 ## Pass Provider
 
 **URI**: `pass://` - Uses Unix password manager with GPG encryption
@@ -119,6 +133,7 @@ export SECRETSPEC_PROVIDER="dotenv:///config/.env"
 | DotEnv | ❌ Plain text | Local filesystem | ❌ No |
 | Environment | ❌ Plain text | Process memory | ❌ No |
 | Keyring | ✅ System encryption | System keychain | ❌ No |
+| Doppler | ✅ End-to-end | Cloud (Doppler) | ✅ Yes |
 | Pass | ✅ GPG encryption | Local filesystem | ❌ No |
 | LastPass | ✅ End-to-end | Cloud (LastPass) | ✅ Yes |
 | OnePassword | ✅ End-to-end | Cloud (OnePassword) | ✅ Yes |
