@@ -28,15 +28,15 @@
             cargoBuildFlags = [ "-p" "secretspec" ];
 
             # Required for keyring support on Linux
-            nativeBuildInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [
+            nativeBuildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               pkgs.pkg-config
             ];
 
-            buildInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [
+            buildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               pkgs.dbus
-            ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
-              pkgs.darwin.apple_sdk.frameworks.Security
-              pkgs.darwin.apple_sdk.frameworks.SystemConfiguration
+            ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+              pkgs.darwin.Security
+              pkgs.darwin.SystemConfiguration
             ];
 
             # Run tests
@@ -75,13 +75,15 @@
               rustc
               cargo
               rust-analyzer
+            ] ++ lib.optionals stdenv.hostPlatform.isLinux [
               pkg-config
               dbus
-              doppler
+            ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+              libiconv
             ];
 
             # For keyring on Linux
-            LD_LIBRARY_PATH = pkgs.lib.optionalString pkgs.stdenv.isLinux
+            LD_LIBRARY_PATH = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux
               "${pkgs.dbus}/lib";
           };
         });
