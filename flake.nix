@@ -35,8 +35,8 @@
             buildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               pkgs.dbus
             ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-              pkgs.darwin.Security
-              pkgs.darwin.SystemConfiguration
+              pkgs.apple-sdk_15
+              pkgs.libiconv
             ];
 
             # Run tests
